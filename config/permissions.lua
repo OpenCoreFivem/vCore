@@ -1,10 +1,6 @@
 Config = Config or {}
 
 Config.Permissions = {
-    guildId = GetConvar('vcore:guildId', ''),
-
-    refreshInterval = 15,
-
     groups = {
         'user',
         'donator',
@@ -16,13 +12,6 @@ Config.Permissions = {
     },
 
     defaultGroup = 'user',
-
-    roles = {
-        ['DISCORD_ROLE_ID_OWNER']   = { 'owner', 'admin', 'staff' },
-        ['DISCORD_ROLE_ID_ADMIN']   = { 'admin', 'staff' },
-        ['DISCORD_ROLE_ID_STAFF']   = { 'staff' },
-        ['DISCORD_ROLE_ID_DONATOR'] = { 'donator' }
-    },
 
     aceMap = {
         owner   = 'group.owner',

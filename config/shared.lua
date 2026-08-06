@@ -5,7 +5,7 @@ Config.ResourceName = 'vcore'
 Config.Locale = 'en'
 
 Config.Storage = {
-    provider = 'kvp',
+    provider = 'database',
     databaseTable = 'vcore_store'
 }
 

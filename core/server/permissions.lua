@@ -1,10 +1,11 @@
 vCore.permissions = {}
 
-local settings = Config.Permissions
-local discordToken = GetConvar('vcore:discordToken', '')
+local perms = Config.Permissions
+local discord = Config.Server.discord
 local apiBase = 'https://discord.com/api/v10'
 
 local playerGroups = {}
+local playerRoles = {}
 local assignedAces = {}
 local roleCache = {}
 
@@ -21,16 +22,16 @@ end
 
 local function fetchGuildRoles(discordId)
     local cached = roleCache[discordId]
-    if cached and (os.time() - cached.time) < (settings.refreshInterval * 60) then
+    if cached and (os.time() - cached.time) < (discord.refreshInterval * 60) then
         return cached.roles
     end
 
-    if discordToken == '' or settings.guildId == '' then
+    if discord.token == '' or discord.guildId == '' then
         return {}
     end
 
     local promise = promise.new()
-    local endpoint = ('%s/guilds/%s/members/%s'):format(apiBase, settings.guildId, discordId)
+    local endpoint = ('%s/guilds/%s/members/%s'):format(apiBase, discord.guildId, discordId)
 
     PerformHttpRequest(endpoint, function(status, body)
         if status ~= 200 or not body then
@@ -40,7 +41,7 @@ local function fetchGuildRoles(discordId)
         local data = json.decode(body)
         promise:resolve(data and data.roles or {})
     end, 'GET', '', {
-        ['Authorization'] = 'Bot ' .. discordToken,
+        ['Authorization'] = 'Bot ' .. discord.token,
         ['Content-Type'] = 'application/json'
     })
 
@@ -50,26 +51,28 @@ local function fetchGuildRoles(discordId)
 end
 
 local function resolveGroups(source)
-    local groups = { settings.defaultGroup }
+    local groups = { perms.defaultGroup }
     local discordId = getDiscordId(source)
+    local roles = {}
 
     if discordId then
-        local roles = fetchGuildRoles(discordId)
+        roles = fetchGuildRoles(discordId)
         for i = 1, #roles do
-            local mapped = settings.roles[roles[i]]
+            local mapped = discord.roles[roles[i]]
             if mapped then
                 vCore.utils.mergeGroups(groups, mapped)
             end
         end
     end
 
+    playerRoles[source] = roles
     return groups
 end
 
 local function grantAces(source, groups)
     local granted = {}
     for i = 1, #groups do
-        local ace = settings.aceMap[groups[i]]
+        local ace = perms.aceMap[groups[i]]
         if ace then
             ExecuteCommand(('add_principal player.%d %s'):format(source, ace))
             granted[#granted + 1] = ace
@@ -96,11 +99,19 @@ function vCore.permissions.refresh(source)
 end
 
 function vCore.permissions.getGroups(source)
-    return playerGroups[source] or { settings.defaultGroup }
+    return playerGroups[source] or { perms.defaultGroup }
 end
 
 function vCore.permissions.hasGroup(source, group)
     return vCore.utils.tableContains(vCore.permissions.getGroups(source), group)
+end
+
+function vCore.permissions.getDiscordRoles(source)
+    return playerRoles[source] or {}
+end
+
+function vCore.permissions.hasDiscordRole(source, roleId)
+    return vCore.utils.tableContains(vCore.permissions.getDiscordRoles(source), roleId)
 end
 
 AddEventHandler('playerJoining', function()
@@ -110,6 +121,7 @@ end)
 AddEventHandler('playerDropped', function()
     revokeAces(source)
     playerGroups[source] = nil
+    playerRoles[source] = nil
 end)
 
 exports('refreshPermissions', function(source)
@@ -122,4 +134,8 @@ end)
 
 exports('hasGroup', function(source, group)
     return vCore.permissions.hasGroup(source, group)
+end)
+
+exports('hasDiscordRole', function(source, roleId)
+    return vCore.permissions.hasDiscordRole(source, roleId)
 end)

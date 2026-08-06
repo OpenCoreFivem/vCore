@@ -8,7 +8,17 @@ local categories = {
 }
 
 local function allowed(source, entry)
-    return vCore.permissions.hasGroup(source, entry.group)
+    if entry.group and vCore.permissions.hasGroup(source, entry.group) then
+        return true
+    end
+    if entry.roles then
+        for i = 1, #entry.roles do
+            if vCore.permissions.hasDiscordRole(source, entry.roles[i]) then
+                return true
+            end
+        end
+    end
+    return false
 end
 
 local function highestAllowed(source, list)
@@ -53,6 +63,22 @@ vCore.registerModule('tags', {
 
 AddEventHandler('playerJoining', function()
     apply(source)
+end)
+
+lib.callback.register('vcore:tags:getOptions', function(source)
+    local result = { head = {}, gang = {}, chat = {} }
+    for category, list in pairs(categories) do
+        for i = 1, #list do
+            if allowed(source, list[i]) then
+                result[category][#result[category] + 1] = {
+                    index = i,
+                    label = list[i].label,
+                    color = list[i].color
+                }
+            end
+        end
+    end
+    return result
 end)
 
 RegisterNetEvent('vcore:tags:set', function(category, index)

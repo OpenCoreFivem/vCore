@@ -1,5 +1,7 @@
+set mysql_connection_string "mysql://user:password@localhost/database?charset=utf8mb4"
+
 set vcore:discordToken "YOUR_BOT_TOKEN"
-setr vcore:guildId "YOUR_GUILD_ID"
+set vcore:guildId "YOUR_GUILD_ID"
 
 add_ace resource.vcore command.add_principal allow
 add_ace resource.vcore command.remove_principal allow
@@ -8,5 +10,6 @@ add_ace group.owner command allow
 add_principal group.owner group.admin
 add_principal group.admin group.staff
 
+ensure oxmysql
 ensure ox_lib
 ensure vcore

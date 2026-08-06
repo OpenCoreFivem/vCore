@@ -2,15 +2,14 @@ local settings = Config.Tags
 local stateKey = settings.stateKey
 local showAll = true
 
-local function drawLine(coords, offset, text, color)
+local function drawLine(coords, offset, colorCode, label)
     SetDrawOrigin(coords.x, coords.y, coords.z + settings.height + offset, 0)
     SetTextScale(0.0, settings.scale)
     SetTextFont(4)
     SetTextProportional(true)
-    SetTextColour(color[1], color[2], color[3], 215)
     SetTextCentre(true)
     SetTextEntry('STRING')
-    AddTextComponentString(text)
+    AddTextComponentString(colorCode .. label)
     DrawText(0.0, 0.0)
     ClearDrawOrigin()
 end
@@ -29,10 +28,10 @@ local function render()
                 local coords = GetEntityCoords(targetPed)
                 if #(origin - coords) <= settings.drawDistance and HasEntityClearLosToEntity(playerPed, targetPed, 17) then
                     if tags.head then
-                        drawLine(coords, tags.gang and settings.lineGap or 0.0, tags.head.label, tags.head.color)
+                        drawLine(coords, tags.gang and settings.lineGap or 0.0, tags.head.color, tags.head.label)
                     end
                     if tags.gang then
-                        drawLine(coords, 0.0, tags.gang.label, tags.gang.color)
+                        drawLine(coords, 0.0, tags.gang.color, tags.gang.label)
                     end
                     drew = true
                 end
@@ -43,7 +42,7 @@ local function render()
     return drew
 end
 
-local function categoryOptions(list, category)
+local function categoryOptions(entries, category)
     local options = {
         {
             title = 'None',
@@ -53,22 +52,20 @@ local function categoryOptions(list, category)
         }
     }
 
-    for i = 1, #list do
-        local entry = list[i]
-        if vCore.hasGroup(entry.group) then
-            options[#options + 1] = {
-                title = entry.label,
-                onSelect = function()
-                    TriggerServerEvent('vcore:tags:set', category, i)
-                end
-            }
-        end
+    for i = 1, #entries do
+        local entry = entries[i]
+        options[#options + 1] = {
+            title = entry.label,
+            onSelect = function()
+                TriggerServerEvent('vcore:tags:set', category, entry.index)
+            end
+        }
     end
 
     return options
 end
 
-local function buildMenus()
+local function buildMenus(options)
     lib.registerContext({
         id = 'vcore_tags_main',
         title = 'Tag System',
@@ -80,9 +77,9 @@ local function buildMenus()
         }
     })
 
-    lib.registerContext({ id = 'vcore_tags_head', title = 'Headtags', menu = 'vcore_tags_main', options = categoryOptions(settings.headtags, 'head') })
-    lib.registerContext({ id = 'vcore_tags_gang', title = 'Gangtags', menu = 'vcore_tags_main', options = categoryOptions(settings.gangtags, 'gang') })
-    lib.registerContext({ id = 'vcore_tags_chat', title = 'Chattags', menu = 'vcore_tags_main', options = categoryOptions(settings.chattags, 'chat') })
+    lib.registerContext({ id = 'vcore_tags_head', title = 'Headtags', menu = 'vcore_tags_main', options = categoryOptions(options.head, 'head') })
+    lib.registerContext({ id = 'vcore_tags_gang', title = 'Gangtags', menu = 'vcore_tags_main', options = categoryOptions(options.gang, 'gang') })
+    lib.registerContext({ id = 'vcore_tags_chat', title = 'Chattags', menu = 'vcore_tags_main', options = categoryOptions(options.chat, 'chat') })
 
     lib.registerContext({
         id = 'vcore_tags_toggle',
@@ -109,7 +106,6 @@ end
 
 vCore.registerModule('tags', {
     onStart = function()
-        buildMenus()
         CreateThread(function()
             while true do
                 local wait = 500
@@ -123,6 +119,9 @@ vCore.registerModule('tags', {
 })
 
 RegisterCommand(settings.command, function()
+    local options = lib.callback.await('vcore:tags:getOptions', false)
+    if not options then return end
+    buildMenus(options)
     lib.showContext('vcore_tags_main')
 end, false)
 

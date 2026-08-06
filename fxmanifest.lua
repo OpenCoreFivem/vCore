@@ -9,7 +9,8 @@ version '0.1.0'
 
 dependencies {
     '/server:7290',
-    'ox_lib'
+    'ox_lib',
+    'oxmysql'
 }
 
 shared_scripts {
@@ -27,6 +28,8 @@ client_scripts {
 }
 
 server_scripts {
+    '@oxmysql/lib/MySQL.lua',
+    'config/server.lua',
     'core/server/*.lua',
     'modules/**/server.lua'
 }

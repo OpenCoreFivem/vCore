@@ -1,0 +1,120 @@
+CREATE TABLE IF NOT EXISTS `vcore_store` (
+    `namespace` VARCHAR(64) NOT NULL,
+    `id` VARCHAR(128) NOT NULL,
+    `data` LONGTEXT NOT NULL,
+    PRIMARY KEY (`namespace`, `id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_users` (
+    `license` VARCHAR(64) NOT NULL,
+    `name` VARCHAR(64) DEFAULT NULL,
+    `discord` VARCHAR(32) DEFAULT NULL,
+    `playtime` INT NOT NULL DEFAULT 0,
+    `first_seen` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `last_seen` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_restraints` (
+    `license` VARCHAR(64) NOT NULL,
+    `type` VARCHAR(16) NOT NULL,
+    `applied_by` VARCHAR(64) DEFAULT NULL,
+    `applied_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_tags` (
+    `license` VARCHAR(64) NOT NULL,
+    `headtag` VARCHAR(64) DEFAULT NULL,
+    `gangtag` VARCHAR(64) DEFAULT NULL,
+    `chattag` VARCHAR(64) DEFAULT NULL,
+    `hidden` TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_duty` (
+    `license` VARCHAR(64) NOT NULL,
+    `department` VARCHAR(32) DEFAULT NULL,
+    `callsign` VARCHAR(16) DEFAULT NULL,
+    `on_duty` TINYINT NOT NULL DEFAULT 0,
+    `total_seconds` INT NOT NULL DEFAULT 0,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_jail` (
+    `license` VARCHAR(64) NOT NULL,
+    `seconds_remaining` INT NOT NULL DEFAULT 0,
+    `jail_id` VARCHAR(32) DEFAULT NULL,
+    `reason` TEXT DEFAULT NULL,
+    `jailed_by` VARCHAR(64) DEFAULT NULL,
+    `community_service` INT NOT NULL DEFAULT 0,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_vpn` (
+    `identifier` VARCHAR(64) NOT NULL,
+    `rp_ip` VARCHAR(32) NOT NULL,
+    `last_x` FLOAT DEFAULT NULL,
+    `last_y` FLOAT DEFAULT NULL,
+    `last_z` FLOAT DEFAULT NULL,
+    `last_seen` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`identifier`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_robbery_cooldowns` (
+    `location_id` VARCHAR(64) NOT NULL,
+    `last_robbed` BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (`location_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_vehicles` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `owner` VARCHAR(64) NOT NULL,
+    `plate` VARCHAR(16) DEFAULT NULL,
+    `model` VARCHAR(64) NOT NULL,
+    `props` LONGTEXT DEFAULT NULL,
+    `bulletproof` TINYINT NOT NULL DEFAULT 0,
+    `trust` LONGTEXT DEFAULT NULL,
+    `stored` TINYINT NOT NULL DEFAULT 1,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    INDEX `idx_vehicles_owner` (`owner`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_props` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `owner` VARCHAR(64) DEFAULT NULL,
+    `model` VARCHAR(64) NOT NULL,
+    `x` FLOAT NOT NULL,
+    `y` FLOAT NOT NULL,
+    `z` FLOAT NOT NULL,
+    `heading` FLOAT NOT NULL DEFAULT 0,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    INDEX `idx_props_owner` (`owner`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_calls` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `type` VARCHAR(8) NOT NULL,
+    `caller` VARCHAR(64) DEFAULT NULL,
+    `message` TEXT DEFAULT NULL,
+    `x` FLOAT DEFAULT NULL,
+    `y` FLOAT DEFAULT NULL,
+    `z` FLOAT DEFAULT NULL,
+    `status` VARCHAR(16) NOT NULL DEFAULT 'open',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `vcore_warnings` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `license` VARCHAR(64) NOT NULL,
+    `staff` VARCHAR(64) DEFAULT NULL,
+    `reason` TEXT DEFAULT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    INDEX `idx_warnings_license` (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

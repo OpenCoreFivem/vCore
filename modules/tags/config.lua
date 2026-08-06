@@ -12,16 +12,18 @@ Config.Tags = {
     autoSelectChat = true,
 
     headtags = {
-        { group = 'owner',   label = 'Owner',   color = { 255, 84, 84 } },
-        { group = 'admin',   label = 'Admin',   color = { 255, 140, 66 } },
-        { group = 'staff',   label = 'Staff',   color = { 88, 166, 255 } },
-        { group = 'donator', label = 'Donator', color = { 255, 215, 0 } }
+        { group = 'owner',   label = 'Owner',   color = '~r~' },
+        { group = 'admin',   label = 'Admin',   color = '~o~' },
+        { group = 'staff',   label = 'Staff',   color = '~b~' },
+        { group = 'donator', label = 'Donator', color = '~y~' },
+        { roles = { 'DISCORD_ROLE_ID_EXAMPLE' }, label = 'Partner', color = '~p~' }
     },
 
     gangtags = {
-        { group = 'gang', label = 'Grove Street', color = { 34, 197, 94 } },
-        { group = 'gang', label = 'Ballas',       color = { 168, 85, 247 } },
-        { group = 'gang', label = 'Vagos',        color = { 250, 204, 21 } }
+        { group = 'gang', label = 'Grove Street', color = '~g~' },
+        { group = 'gang', label = 'Ballas',       color = '~p~' },
+        { group = 'gang', label = 'Vagos',        color = '~y~' },
+        { roles = { 'DISCORD_ROLE_ID_EXAMPLE' }, label = 'Cartel', color = '~r~' }
     },
 
     chattags = {

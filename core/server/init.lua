@@ -1,5 +1,8 @@
 AddEventHandler('onResourceStart', function(resource)
     if resource ~= GetCurrentResourceName() then return end
+    if Config.Storage.provider == 'database' then
+        vCore.db.ensureSchema()
+    end
     vCore.startModules()
     vCore.utils.log('info', ('vCore %s started'):format(vCore.version))
 end)

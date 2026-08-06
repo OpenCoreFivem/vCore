@@ -1,11 +1,12 @@
 local settings = Config.DiscordLogs
+local webhooks = Config.Server.webhooks
 
 local function resolveWebhook(category)
-    local hook = settings.channels[category]
+    local hook = webhooks[category]
     if hook and hook ~= '' then
         return hook
     end
-    return settings.default
+    return webhooks.default
 end
 
 local function send(category, data)

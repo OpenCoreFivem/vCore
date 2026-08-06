@@ -82,6 +82,25 @@ Storage is namespaced key-value persistence backed by KVP by default or a databa
 
 Switch providers in `config/shared.lua` under `Config.Storage`.
 
+## Database
+
+Modules that need relational storage use `vCore.db`, a thin wrapper over oxmysql. On start, the core runs `sql/vcore.sql` so every table exists before modules load.
+
+| Method | Description |
+| --- | --- |
+| `vCore.db.query(sql, params)` | rows |
+| `vCore.db.single(sql, params)` | one row |
+| `vCore.db.scalar(sql, params)` | one value |
+| `vCore.db.insert(sql, params)` | insert id |
+| `vCore.db.update(sql, params)` | affected rows |
+| `vCore.db.prepare(sql, params)` | batched prepared query |
+
+Access it from another resource with `exports.vcore:db()`.
+
+## Secrets
+
+Tokens, guild IDs, and webhook URLs live only in `config/server.lua`, which loads in `server_scripts` and never reaches clients. Module `config.lua` files are shared and must never hold a secret. Discord role to group mapping and webhook targets are configured there.
+
 ## Conventions
 
 - No code comments. Names carry meaning.
