@@ -1,0 +1,57 @@
+Config = Config or {}
+
+Config.Modules = {
+    trust        = true,
+    discordlogs  = false,
+
+    tags         = true,
+    chat         = false,
+
+    duty         = false,
+    staffduty    = false,
+    loadouts     = false,
+    dutyblips    = false,
+
+    interaction  = false,
+    scoreboard   = false,
+    teleport     = false,
+    props        = false,
+    blips        = false,
+    watermark    = false,
+    richpresence = false,
+    automessages = false,
+
+    policetools  = false,
+    gangtools    = false,
+    tackle       = false,
+    jail         = false,
+    restraints   = false,
+
+    shotspotter  = false,
+    vpn          = false,
+    cameras      = false,
+    calls        = false,
+
+    robbery      = false,
+    jewelry      = false,
+
+    deathscreen  = false,
+    revivezones  = false,
+    greenzone    = false,
+
+    weaponsling  = false,
+    weaponanims  = false,
+    trunkweapons = false,
+    handsup      = false,
+
+    vehiclepush  = false,
+    vehiclerepair = false,
+    vehiclecmds  = false,
+    autodv       = false,
+
+    speedlimits  = false,
+    weaponrestrict = false,
+    vehiclerestrict = false,
+
+    hitreg       = false
+}

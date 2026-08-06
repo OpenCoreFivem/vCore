@@ -1,0 +1,9 @@
+CLAUDE.md
+claude.md
+docs/internal/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+.env
