@@ -88,3 +88,40 @@ Switch providers in `config/shared.lua` under `Config.Storage`.
 - Use ox_lib for menus, notifications, callbacks, and cache.
 - Modules never require each other directly. They depend on core exports and events.
 - Persistence goes through the storage abstraction, never raw KVP or SQL in a module.
+
+## Module Exports
+
+Modules expose named exports on the `vcore` resource.
+
+### trust (server)
+
+| Export | Returns |
+| --- | --- |
+| `isTrusted(source)` | boolean; true for trusted groups or identifiers |
+
+### discordlogs (server)
+
+| Export | Description |
+| --- | --- |
+| `discordLog(category, data)` | posts an embed to the category webhook; `data` has `title`, `description`, `type`, `fields` |
+
+### restraints (server)
+
+| Export | Returns |
+| --- | --- |
+| `restrain(target, type, by)` | applies a restraint; `type` is `hard`, `soft`, `ziptie`, or `hostage` |
+| `release(target)` | clears a restraint |
+| `isRestrained(target)` | boolean |
+| `getRestraint(target)` | the restraint table or nil |
+
+The restraint state lives on the target ped's state bag and persists across reconnect through core storage. Cuffs, zipties, and hostage all build on this engine; they differ only in animation and escape policy.
+
+### tags (server, client)
+
+| Export | Side | Returns |
+| --- | --- | --- |
+| `getPlayerTags(source)` | server | the player's tag state |
+| `refreshTags(source)` | server | rebuilds a player's default tags |
+| `toggleTags(state)` | client | shows or hides all tags locally |
+
+Headtags, gangtags, and chattags are one module driven by a single Tag System menu (`/tags`). Selections are gated by group and synced through server-id state bags.

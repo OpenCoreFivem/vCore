@@ -2,7 +2,7 @@ Config = Config or {}
 
 Config.Modules = {
     trust        = true,
-    discordlogs  = false,
+    discordlogs  = true,
 
     tags         = true,
     chat         = false,
@@ -25,7 +25,7 @@ Config.Modules = {
     gangtools    = false,
     tackle       = false,
     jail         = false,
-    restraints   = false,
+    restraints   = true,
 
     shotspotter  = false,
     vpn          = false,
