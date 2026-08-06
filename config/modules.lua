@@ -20,6 +20,7 @@ Config.Modules = {
     watermark    = false,
     richpresence = false,
     automessages = false,
+    announcements = true,
 
     policetools  = false,
     gangtools    = false,

@@ -33,3 +33,12 @@ server_scripts {
     'core/server/*.lua',
     'modules/**/server.lua'
 }
+
+ui_page 'ui/dist/index.html'
+
+files {
+    'ui/dist/index.html',
+    'ui/dist/assets/*',
+    'ui/dist/audio/*',
+    'ui/dist/fonts/*'
+}

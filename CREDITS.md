@@ -43,8 +43,8 @@ vCore is a clean-room framework. Every system is an independent implementation. 
 - staff_duty - Tazi0 - https://github.com/Tazi0/staff_duty
 - xt-duty - xThrasherrr - https://github.com/xT-Development/xt-duty
 - NCZ Advanced Duty System - NCZ-SCRIPTS - https://forum.cfx.re/t/esx-qbcore-standalone-advanced-duty-system/5176601
-- Nex Scripts (design inspiration) - Nexeum Studios - https://nexdev.site
-- Sirius Scripts (design inspiration) - Sirius Scripts - https://sirius.tebex.io
+- SiriusDuty - NahRyan - https://github.com/NahRyan/SiriusDuty
+- Nex Duty (design inspiration) - Nexeum Studios - https://nexeum-studios.tebex.io/package/6794438
 
 ## Police and Gang Tools
 
@@ -92,6 +92,8 @@ vCore is a clean-room framework. Every system is an independent implementation. 
 - simple_watermark - Flohhhhh - https://github.com/Flohhhhh/simple_watermark
 - cfx-richpresence - spacevx - https://github.com/spacevx/cfx-richpresence
 - MessageAnnouncer - RickyBhatti - https://github.com/RickyBhatti/MessageAnnouncer
+- Announcement layout reference - NahRyan (Florida State Roleplay HUD)
+- txAdmin (announcement sound) - tabarra - https://github.com/tabarra/txAdmin
 
 ## Zones and Weapons
 
