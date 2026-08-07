@@ -1,0 +1,74 @@
+@font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --vc-accent: #5946fc;
+    --vc-accent-hi: #6f5eff;
+    --vc-accent-soft: rgba(89, 70, 252, 0.16);
+    --vc-accent-line: rgba(89, 70, 252, 0.42);
+
+    --vc-green: #4dfa67;
+    --vc-blue: #4d5bfa;
+    --vc-red: #fa4d4d;
+
+    --vc-surface: rgba(16, 16, 19, 0.86);
+    --vc-surface-2: rgba(26, 27, 32, 0.92);
+    --vc-modal-top: #2b2d36;
+    --vc-modal-bottom: #161619;
+    --vc-input: #101011;
+
+    --vc-border: rgba(255, 255, 255, 0.15);
+    --vc-border-strong: rgba(255, 255, 255, 0.15);
+    --vc-hairline: rgba(255, 255, 255, 0.15);
+    --vc-stroke: 2px solid rgba(255, 255, 255, 0.15);
+
+    --vc-text: rgba(255, 255, 255, 0.95);
+    --vc-text-dim: rgba(255, 255, 255, 0.6);
+    --vc-text-faint: rgba(255, 255, 255, 0.34);
+
+    --vc-radius: 16px;
+    --vc-radius-sm: 11px;
+    --vc-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --vc-font: 'Satoshi', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: transparent;
+    font-family: var(--vc-font);
+    color: var(--vc-text);
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}

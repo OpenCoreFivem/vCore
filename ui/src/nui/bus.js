@@ -1,0 +1,82 @@
+import { reactive } from 'vue'
+import { applyAccent, setUnit, setLogo } from './theme.js'
+
+export const state = reactive({
+    announcement: { message: '', title: '', token: 0 },
+    hud: {
+        data: { inVehicle: false, headtag: 'N/A', gangtag: 'N/A' },
+        elements: { player: true, location: true, greenzone: true, peacetime: true, voice: false, speedo: true },
+        positions: {},
+        settingsOpen: false
+    },
+    lib: {
+        notify: { token: 0 },
+        input: { token: 0, open: false, heading: '', rows: [], options: {} },
+        alert: { token: 0, open: false }
+    }
+})
+
+const handlers = {
+    announce(data) {
+        state.announcement = {
+            message: data.message || '',
+            title: data.title || '',
+            token: state.announcement.token + 1
+        }
+    },
+    'hud:data'(data) {
+        Object.assign(state.hud.data, data)
+    },
+    'hud:settings'(data) {
+        if (data.elements) state.hud.elements = data.elements
+        if (data.positions) state.hud.positions = data.positions
+        if (data.accent) applyAccent(data.accent)
+        if (data.unit) setUnit(data.unit)
+    },
+    'hud:openSettings'(data) {
+        if (data.settings) {
+            if (data.settings.elements) state.hud.elements = data.settings.elements
+            if (data.settings.accent) applyAccent(data.settings.accent)
+            if (data.settings.unit) setUnit(data.settings.unit)
+        }
+        state.hud.settingsOpen = true
+    },
+    config(data) {
+        if (data.logo) setLogo(data.logo)
+        if (data.accent) applyAccent(data.accent)
+        if (data.unit) setUnit(data.unit)
+    },
+    'lib:notify'(data) {
+        state.lib.notify = { ...data, token: state.lib.notify.token + 1 }
+    },
+    'lib:input'(data) {
+        state.lib.input = { heading: data.heading || '', rows: data.rows || [], options: data.options || {}, token: state.lib.input.token + 1, open: true }
+    },
+    'lib:alert'(data) {
+        state.lib.alert = { ...data, token: state.lib.alert.token + 1, open: true }
+    }
+}
+
+window.addEventListener('message', (event) => {
+    const data = event.data || {}
+    const handler = handlers[data.action]
+    if (handler) {
+        handler(data)
+    }
+})
+
+export function resourceName() {
+    if (typeof window.GetParentResourceName === 'function') {
+        return window.GetParentResourceName()
+    }
+    return 'vcore'
+}
+
+export async function fetchNui(endpoint, payload) {
+    const response = await fetch(`https://${resourceName()}/${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload || {})
+    })
+    return response.json().catch(() => ({}))
+}
