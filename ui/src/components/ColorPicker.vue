@@ -87,7 +87,7 @@ function onHue(event) { drag(event, event.currentTarget, (x) => { hue.value = Ma
 .vc-cp__control.is-open { border-color: var(--vc-accent-line); }
 .vc-cp__preview { display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.02em; }
 .vc-cp__chip { width: 18px; height: 18px; border-radius: 5px; border: var(--vc-stroke); }
-.vc-cp__panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; width: 240px; padding: 14px; border: var(--vc-stroke); border-radius: var(--vc-radius-sm); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(14px); }
+.vc-cp__panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; width: 240px; padding: 14px; border: var(--vc-stroke); border-radius: var(--vc-radius-sm); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); display: flex; flex-direction: column; gap: 12px; }
 .vc-cp__square { position: relative; height: 140px; border-radius: 8px; border: var(--vc-stroke); cursor: crosshair; }
 .vc-cp__knob { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.5); transform: translate(-50%, -50%); pointer-events: none; }
 .vc-cp__hue { position: relative; height: 14px; border-radius: 8px; cursor: pointer; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }

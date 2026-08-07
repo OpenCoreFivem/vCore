@@ -26,7 +26,10 @@ export const scenarios = [
         label: 'HUD',
         icon: 'grid',
         component: Hud,
-        scenes: [{ name: 'Full', props: {} }]
+        scenes: [
+            { name: 'Full', props: {} },
+            { name: 'Move mode', props: { moveMode: true } }
+        ]
     },
     {
         id: 'scoreboard',
@@ -193,7 +196,7 @@ export const scenarios = [
         component: PlayerTag,
         scenes: [
             { name: 'Default', props: {} },
-            { name: 'Empty', props: { headtag: 'N/A', gangtag: 'N/A', dept: 'N/A', callsign: 'N/A' } }
+            { name: 'Real only', props: { playerName: 'Luckyz', playerId: 102, headtag: 'Staff', gangtag: 'N/A', aop: '', prios: [] } }
         ]
     },
     {

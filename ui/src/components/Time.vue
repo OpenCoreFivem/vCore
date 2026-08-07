@@ -58,7 +58,7 @@ function pickMinute(m) {
 .vc-time__control.is-open { border-color: var(--vc-accent-line); }
 .vc-time__value { color: var(--vc-text); font-weight: 700; letter-spacing: 0.04em; }
 
-.vc-time__panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; display: flex; width: 180px; padding: 8px; gap: 4px; border: var(--vc-stroke); border-radius: var(--vc-radius-sm); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); backdrop-filter: blur(14px); }
+.vc-time__panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; display: flex; width: 180px; padding: 8px; gap: 4px; border: var(--vc-stroke); border-radius: var(--vc-radius-sm); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); }
 .vc-time__col { display: flex; flex-direction: column; gap: 2px; flex: 1; max-height: 180px; overflow-y: auto; scrollbar-width: none; }
 .vc-time__col::-webkit-scrollbar { display: none; }
 .vc-time__divider { width: 1px; background: var(--vc-hairline); }

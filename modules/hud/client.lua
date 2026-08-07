@@ -3,6 +3,8 @@ local hudState = vCore.utils.deepCopy(settings.defaults)
 local seatbeltOn = false
 local lastSpeed = 0.0
 
+local external = { peacetime = false, greenzone = false, aop = false, prios = false }
+
 local function nui(action, data)
     data = data or {}
     data.action = action
@@ -42,8 +44,16 @@ local function hudLoop()
         local inVehicle = vehicle ~= 0
 
         local data = {
+            id = GetPlayerServerId(PlayerId()),
+            name = GetPlayerName(PlayerId()),
             street = GetStreetNameFromHashKey(GetStreetNameAtCoord(coords.x, coords.y, coords.z)),
-            voice = NetworkIsPlayerTalking(PlayerId())
+            voice = NetworkIsPlayerTalking(PlayerId()),
+            health = math.max(0, GetEntityHealth(ped) - 100),
+            armor = GetPedArmour(ped),
+            alert = external.peacetime or false,
+            zoneLabel = external.greenzone or false,
+            aop = external.aop or false,
+            prios = external.prios or false
         }
 
         local tags = activeTags()
@@ -140,6 +150,7 @@ RegisterNUICallback('hud:close', function(_, cb)
 end)
 
 RegisterNUICallback('hud:save', function(data, cb)
+    SetNuiFocus(false, false)
     hudState = data
     applySettings()
     TriggerServerEvent('vcore:hud:save', data)
@@ -153,4 +164,20 @@ end)
 exports('toggleSeatbelt', function()
     toggleSeatbelt()
     return seatbeltOn
+end)
+
+exports('setPeacetime', function(value)
+    external.peacetime = value or false
+end)
+
+exports('setGreenzone', function(value)
+    external.greenzone = value or false
+end)
+
+exports('setAOP', function(value)
+    external.aop = value or false
+end)
+
+exports('setPriorities', function(value)
+    external.prios = value or false
 end)

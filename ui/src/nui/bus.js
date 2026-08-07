@@ -5,9 +5,10 @@ export const state = reactive({
     announcement: { message: '', title: '', token: 0 },
     hud: {
         data: { inVehicle: false, headtag: 'N/A', gangtag: 'N/A' },
-        elements: { player: true, location: true, greenzone: true, peacetime: true, voice: false, speedo: true },
+        elements: { peacetime: true, greenzone: true, location: true, postal: true, vitals: true, player: true, voice: false, speedo: true, watermark: true },
         positions: {},
-        settingsOpen: false
+        settingsOpen: false,
+        moveMode: false
     },
     lib: {
         notify: { token: 0 },

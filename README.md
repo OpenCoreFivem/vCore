@@ -98,6 +98,7 @@ Every module is toggled in `config/modules.lua`. Status reflects the current bui
 | Module | Description | Status |
 | --- | --- | --- |
 | hud | HUD with speedometer, tags, seatbelt, move-mode settings | Ready |
+| minimap | Square minimap with mask replacement and anchor setup | Ready |
 | scoreboard | Player list with Discord avatars, roles, and ping | Ready |
 | announcements | Server announcement cards | Ready |
 | interaction | Context interaction menu | Planned |
@@ -181,6 +182,18 @@ vCore exposes a stable export surface. Core and every module publish named expor
 local core = exports.vcore:getCore()
 local groups = exports.vcore:getPlayerGroups(source)
 local isStaff = exports.vcore:hasGroup(source, 'staff')
+```
+
+HUD status fields are fed by other resources through client exports. Pass a value to show it, or `false` to hide it.
+
+```lua
+exports.vcore:setPeacetime('Peacetime 5m')
+exports.vcore:setAOP('Blaine County')
+exports.vcore:setPriorities({
+    { label = 'Los Santos', value = 'Available', color = 'var(--vc-green)' },
+    { label = 'Blaine County', value = 'Cooldown', color = 'var(--vc-red)' }
+})
+exports.vcore:setGreenzone('Greenzone')
 ```
 
 See `docs/architecture.md` for the module system and full export reference.

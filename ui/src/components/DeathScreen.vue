@@ -79,7 +79,7 @@ function respawn(location) {
     position: absolute; inset: 0;
     background:
         radial-gradient(120% 90% at 50% 42%, rgba(40, 6, 6, 0.35) 0%, rgba(6, 6, 8, 0.86) 60%, rgba(3, 3, 4, 0.97) 100%);
-    backdrop-filter: grayscale(0.7) brightness(0.65) blur(2px);
+
 }
 
 .vc-death__core { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -103,14 +103,14 @@ function respawn(location) {
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(16, 16, 20, 0.72);
     color: #fff; font-family: var(--vc-font); font-size: 14px; font-weight: 700;
-    cursor: pointer; backdrop-filter: blur(10px);
+    cursor: pointer;
     transition: border-color 0.15s var(--vc-ease), background 0.15s var(--vc-ease), transform 0.15s var(--vc-ease);
 }
 .vc-death__loc:hover { border-color: rgba(255, 59, 59, 0.7); background: rgba(255, 59, 59, 0.14); transform: translateY(-2px); }
 .vc-death__loc :deep(svg) { color: var(--vc-red); }
 
 .vc-death__foot { position: absolute; bottom: 46px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 16px; }
-.vc-death__hint { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(14, 14, 17, 0.7); font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); }
+.vc-death__hint { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(14, 14, 17, 0.7); font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.72); }
 .vc-death__hint.is-cool { color: rgba(255, 255, 255, 0.4); }
 .vc-death__hint kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); font-family: var(--vc-font); font-size: 12px; font-weight: 800; color: #fff; }
 </style>

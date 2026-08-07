@@ -76,7 +76,7 @@ function choose(option) {
 .vc-dd__control { display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 14px; border-radius: var(--vc-radius-sm); border: var(--vc-stroke); background: var(--vc-surface-2); color: var(--vc-text-dim); font-family: var(--vc-font); font-size: 14px; cursor: pointer; }
 .vc-dd__control.is-open { border-color: var(--vc-accent-line); }
 .vc-dd__value { color: var(--vc-text); font-weight: 500; }
-.vc-dd__list { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 5; list-style: none; padding: 6px; border-radius: var(--vc-radius-sm); border: var(--vc-stroke); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); backdrop-filter: blur(14px); max-height: 220px; overflow-y: auto; scrollbar-width: none; }
+.vc-dd__list { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 5; list-style: none; padding: 6px; border-radius: var(--vc-radius-sm); border: var(--vc-stroke); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); max-height: 220px; overflow-y: auto; scrollbar-width: none; }
 .vc-dd__list::-webkit-scrollbar { display: none; }
 .vc-dd__option { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; padding: 9px 12px; border: none; border-radius: 8px; background: transparent; color: var(--vc-text-dim); font-family: var(--vc-font); font-size: 13.5px; font-weight: 500; cursor: pointer; }
 .vc-dd__option.is-selected { background: var(--vc-accent-soft); color: var(--vc-text); }

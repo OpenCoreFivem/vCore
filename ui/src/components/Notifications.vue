@@ -79,7 +79,7 @@ defineExpose({ push })
     border: var(--vc-stroke);
     border-radius: var(--vc-radius-sm);
     box-shadow: var(--vc-shadow);
-    backdrop-filter: blur(14px);
+
 }
 
 .vc-notify__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

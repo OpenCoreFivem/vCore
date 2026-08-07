@@ -110,7 +110,7 @@ const emit = defineEmits(['close'])
     border: var(--vc-stroke);
     background: rgba(14, 14, 17, 0.94);
     box-shadow: var(--vc-shadow);
-    backdrop-filter: blur(18px);
+
     overflow: hidden;
 }
 

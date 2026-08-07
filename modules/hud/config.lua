@@ -7,12 +7,15 @@ Config.Hud = {
 
     defaults = {
         elements = {
-            player = true,
-            location = true,
-            greenzone = true,
             peacetime = true,
+            greenzone = true,
+            location = true,
+            postal = true,
+            vitals = true,
+            player = true,
             voice = false,
-            speedo = true
+            speedo = true,
+            watermark = true
         },
         accent = '#5946fc',
         unit = 'MPH',

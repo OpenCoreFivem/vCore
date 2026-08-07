@@ -1,22 +1,28 @@
 <script setup>
-import { ref } from 'vue'
 import Logo from '../icons/Logo.vue'
 import Icon from '../icons/Icon.vue'
 import Toggle from './Toggle.vue'
 import ColorPicker from './ColorPicker.vue'
-import MoveMode from './MoveMode.vue'
 import { applyAccent, setUnit, theme } from '../nui/theme.js'
+import { state } from '../nui/bus.js'
 
-const moving = ref(false)
+const emit = defineEmits(['move', 'close'])
 
-const options = ref([
-    { key: 'player', label: 'Player Info', desc: 'Show the player identity cards.', on: true },
-    { key: 'location', label: 'Location', desc: 'Show street name and postal code.', on: true },
-    { key: 'greenzone', label: 'Greenzone', desc: 'Show the safezone indicator.', on: true },
-    { key: 'peacetime', label: 'Peacetime', desc: 'Show the peacetime status.', on: true },
-    { key: 'voice', label: 'Voice', desc: 'Show the talking indicator.', on: false },
-    { key: 'speedo', label: 'Speedometer', desc: 'Show the vehicle speedometer.', on: true }
-])
+const options = [
+    { key: 'player', label: 'Player Info', desc: 'Show your name, id, tags, and status.' },
+    { key: 'location', label: 'Location', desc: 'Show the street name.' },
+    { key: 'postal', label: 'Postal', desc: 'Show the zone and postal code.' },
+    { key: 'vitals', label: 'Health & Armor', desc: 'Show the health and armor bars.' },
+    { key: 'greenzone', label: 'Greenzone', desc: 'Show the safezone indicator.' },
+    { key: 'peacetime', label: 'Peacetime', desc: 'Show the peacetime status.' },
+    { key: 'voice', label: 'Voice', desc: 'Show the talking indicator.' },
+    { key: 'speedo', label: 'Speedometer', desc: 'Show the vehicle speedometer.' },
+    { key: 'watermark', label: 'Watermark', desc: 'Show the server watermark logo.' }
+]
+
+function toggle(key, value) {
+    state.hud.elements[key] = value
+}
 </script>
 
 <template>
@@ -28,10 +34,13 @@ const options = ref([
                     <span class="vc-hs__name">HUD Settings</span>
                     <span class="vc-hs__sub">Customize your interface</span>
                 </div>
+                <button class="vc-hs__x" @click="emit('close')">
+                    <Icon name="close" :size="18" :stroke="2" />
+                </button>
             </header>
 
             <div class="vc-hs__accent">
-                <ColorPicker label="Accent Color" @update:model-value="applyAccent" />
+                <ColorPicker label="Accent Color" :model-value="theme.accent" @update:model-value="applyAccent" />
             </div>
 
             <div class="vc-hs__units">
@@ -48,21 +57,20 @@ const options = ref([
                         <span class="vc-hs__label">{{ option.label }}</span>
                         <span class="vc-hs__desc">{{ option.desc }}</span>
                     </div>
-                    <Toggle v-model="option.on" />
+                    <Toggle :model-value="state.hud.elements[option.key]" @update:model-value="v => toggle(option.key, v)" />
                 </div>
             </div>
 
-            <button class="vc-hs__move" @click="moving = true">
+            <button class="vc-hs__move" @click="emit('move')">
                 <Icon name="move" :size="17" :stroke="1.8" />
                 Enter Move Mode
             </button>
         </section>
-
-        <MoveMode v-if="moving" @save="moving = false" @discard="moving = false" />
     </div>
 </template>
 
 <style scoped>
+.vc-hs-wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
 .vc-hs {
     display: flex;
     flex-direction: column;
@@ -73,13 +81,13 @@ const options = ref([
     border: var(--vc-stroke);
     background: var(--vc-surface);
     box-shadow: var(--vc-shadow);
-    backdrop-filter: blur(16px);
 }
 
 .vc-hs__head { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; }
-.vc-hs__title { display: flex; flex-direction: column; }
+.vc-hs__title { display: flex; flex-direction: column; flex: 1; }
 .vc-hs__name { font-size: 16px; font-weight: 700; color: var(--vc-text); }
 .vc-hs__sub { font-size: 12px; font-weight: 500; color: var(--vc-text-dim); }
+.vc-hs__x { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; border: var(--vc-stroke); background: var(--vc-surface-2); color: var(--vc-text-dim); cursor: pointer; }
 
 .vc-hs__accent { padding-bottom: 16px; }
 .vc-hs__accent :deep(.vc-cp) { width: 100%; }
@@ -122,6 +130,5 @@ const options = ref([
     font-weight: 700;
     cursor: pointer;
 }
-
 .vc-hs__move:active { transform: translateY(1px); }
 </style>

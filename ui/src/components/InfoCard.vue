@@ -34,7 +34,7 @@ defineProps({
     border-radius: 12px;
     border: var(--vc-stroke);
     background: var(--vc-surface);
-    backdrop-filter: blur(14px);
+
     box-shadow: var(--vc-shadow);
 }
 

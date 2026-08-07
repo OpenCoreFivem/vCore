@@ -19,6 +19,7 @@ Config.Modules = {
     props        = false,
     blips        = false,
     hud          = true,
+    minimap      = true,
     watermark    = false,
     richpresence = false,
     automessages = false,

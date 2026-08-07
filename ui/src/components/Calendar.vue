@@ -106,7 +106,7 @@ function isToday(d) {
 .vc-cal__control { display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 14px; border-radius: var(--vc-radius-sm); border: var(--vc-stroke); background: var(--vc-surface-2); color: var(--vc-text-dim); font-family: var(--vc-font); font-size: 14px; cursor: pointer; }
 .vc-cal__control.is-open { border-color: var(--vc-accent-line); }
 .vc-cal__value { color: var(--vc-text); font-weight: 500; }
-.vc-cal__panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; width: 268px; padding: 14px; border: var(--vc-stroke); border-radius: var(--vc-radius-sm); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); backdrop-filter: blur(14px); }
+.vc-cal__panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; width: 268px; padding: 14px; border: var(--vc-stroke); border-radius: var(--vc-radius-sm); background: var(--vc-surface-2); box-shadow: var(--vc-shadow); }
 .vc-cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .vc-cal__month { font-size: 14px; font-weight: 700; }
 .vc-cal__nav { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border: var(--vc-stroke); border-radius: 8px; background: transparent; color: var(--vc-text-dim); cursor: pointer; }
