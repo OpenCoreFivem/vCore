@@ -1,6 +1,7 @@
 CLAUDE.md
 claude.md
 docs/internal/
+ui/
 *.log
 .DS_Store
 Thumbs.db

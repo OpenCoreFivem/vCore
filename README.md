@@ -31,6 +31,69 @@ A standalone roleplay framework for FiveM servers running vMenu. No ESX, no QBCo
 | robbery | Store and jewelry robberies |
 | camera | Free and spectate camera |
 
+## Roadmap
+
+### Core
+- [x] Modular core and registry
+- [x] Discord role to ACE permissions
+- [x] Storage abstraction (KVP or MySQL)
+- [x] oxmysql database layer and schema
+- [x] Trust and bypass system
+- [x] Discord webhook logging
+
+### Tags and chat
+- [x] Unified tag system (headtags, gangtags, chattags, toggle)
+- [ ] Custom chat (Twitter, VPN /anon, ads, staff, /me)
+
+### Duty
+- [ ] Department duty (clock on/off, callsigns, ranks)
+- [ ] Auto loadouts on clock-in
+- [ ] Synced on-duty blips
+- [ ] Staff duty (temporary ACE)
+
+### Police and gang tools
+- [x] Restraint engine (cuffs, zipties, hostage)
+- [ ] Drag, escort, vehicle seating
+- [ ] Jail and community service (persistent)
+- [ ] Tackle system
+- [ ] Headbag
+- [ ] Cuff lockpicking
+
+### Crime systems
+- [ ] Shot spotter
+- [ ] VPN /anon and LEO trace
+- [ ] 911 and 311 calls
+- [ ] Security cameras
+
+### Robberies
+- [ ] Store and bank robbery
+- [ ] Jewelry store robbery
+
+### World and vehicles
+- [ ] Greenzones and revive zones
+- [ ] Death screen
+- [ ] Weapon sling, draw animations, trunk weapons
+- [ ] Hands up
+- [ ] Vehicle push, repair, and commands
+- [ ] Auto-DV
+- [ ] Speed, weapon, and vehicle restrictions
+- [ ] Props, teleport, and blips
+- [ ] Hit registration
+
+### UI (Vue and Vite)
+- [x] Component gallery harness
+- [x] Announcement card
+- [x] Modal with field types (text, number, dropdown, calendar, hex picker)
+- [x] Duty modal
+- [x] Notifications
+- [x] Diamond, greenzone, location, player tag
+- [x] HUD view
+- [x] Watermark
+- [ ] Scoreboard
+- [ ] Interaction menu
+- [ ] Death screen
+- [ ] Rich presence and auto messages
+
 ## Configuration
 
 Global settings live in `config/`. Each module owns its `config.lua` under `modules/<name>/`. Permissions map Discord roles to internal groups in `config/permissions.lua`.
