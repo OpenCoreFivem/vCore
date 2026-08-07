@@ -18,18 +18,92 @@ A standalone roleplay framework for FiveM servers running vMenu. No ESX, no QBCo
 
 ## Modules
 
-| Module | Description |
-| --- | --- |
-| headtags | Role tags rendered above players |
-| gangtags | Opt-in gang identity tags |
-| chattags | Tagged chat channels |
-| duty | On-duty selection for departments and organizations |
-| interaction | Context interaction menu |
-| scoreboard | Player list with roles and ping |
-| garage | Personal vehicle storage and trust |
-| gunstore | Permission-gated weapon shops |
-| robbery | Store and jewelry robberies |
-| camera | Free and spectate camera |
+Every module is toggled in `config/modules.lua`. Status reflects the current build: Ready means shipped and enableable, Planned means on the roadmap.
+
+### Core
+
+| Module | Description | Status |
+| --- | --- | --- |
+| lib | Custom ox_lib layer (notify, input, alert dialogs) | Ready |
+| trust | Trust and bypass system for gated actions | Ready |
+| discordlogs | Discord webhook logging with categories | Ready |
+
+### Tags and chat
+
+| Module | Description | Status |
+| --- | --- | --- |
+| tags | Unified tag system (headtags, gangtags, chattags, toggle) | Ready |
+| chat | Custom chat (Twitter, VPN /anon, ads, staff, /me) | Planned |
+
+### Duty
+
+| Module | Description | Status |
+| --- | --- | --- |
+| duty | Department duty (clock on/off, callsigns, ranks) | Planned |
+| loadouts | Auto loadouts on clock-in | Planned |
+| dutyblips | Synced on-duty blips | Planned |
+| staffduty | Staff duty with temporary ACE | Planned |
+
+### Police and gang tools
+
+| Module | Description | Status |
+| --- | --- | --- |
+| restraints | Restraint engine (cuffs, zipties, hostage) | Ready |
+| policetools | Drag, escort, and vehicle seating | Planned |
+| gangtools | Gang utilities and headbag | Planned |
+| tackle | Tackle system | Planned |
+| jail | Jail and community service (persistent) | Planned |
+
+### Crime systems
+
+| Module | Description | Status |
+| --- | --- | --- |
+| shotspotter | Gunfire detection and dispatch | Planned |
+| vpn | VPN /anon and LEO trace | Planned |
+| calls | 911 and 311 calls | Planned |
+| cameras | Security cameras | Planned |
+
+### Robberies
+
+| Module | Description | Status |
+| --- | --- | --- |
+| robbery | Store and bank robbery | Planned |
+| jewelry | Jewelry store robbery | Planned |
+
+### World and vehicles
+
+| Module | Description | Status |
+| --- | --- | --- |
+| deathscreen | Death screen with bleed-out, respawn locations, EMS distress | Ready |
+| greenzone | Greenzones and safe areas | Planned |
+| revivezones | Revive zones | Planned |
+| weaponsling | Weapon sling and holster | Planned |
+| weaponanims | Weapon draw animations | Planned |
+| trunkweapons | Trunk weapon storage | Planned |
+| handsup | Hands up | Planned |
+| vehiclepush | Vehicle push | Planned |
+| vehiclerepair | Vehicle repair | Planned |
+| vehiclecmds | Vehicle commands | Planned |
+| autodv | Auto delete abandoned vehicles | Planned |
+| speedlimits | Speed restrictions | Planned |
+| weaponrestrict | Weapon restrictions | Planned |
+| vehiclerestrict | Vehicle restrictions | Planned |
+| props | Prop spawning | Planned |
+| teleport | Teleport points | Planned |
+| blips | Static map blips | Planned |
+| hitreg | Hit registration | Planned |
+
+### UI
+
+| Module | Description | Status |
+| --- | --- | --- |
+| hud | HUD with speedometer, tags, seatbelt, move-mode settings | Ready |
+| scoreboard | Player list with Discord avatars, roles, and ping | Ready |
+| announcements | Server announcement cards | Ready |
+| interaction | Context interaction menu | Planned |
+| watermark | Server watermark overlay | Planned |
+| richpresence | Discord rich presence | Planned |
+| automessages | Timed auto messages | Planned |
 
 ## Roadmap
 
