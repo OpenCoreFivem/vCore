@@ -4,8 +4,7 @@ AddEventHandler('onResourceStart', function(resource)
         vCore.db.ensureSchema()
     end
     vCore.startModules()
-    vCore.utils.printBanner()
-    vCore.checkVersion()
+    vCore.utils.log('info', ('vCore %s started'):format(vCore.version))
 end)
 
 lib.callback.register('vcore:getGroups', function(source)

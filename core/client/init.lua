@@ -5,6 +5,16 @@ local function loadGroups()
     if groups then
         vCore.groups = groups
     end
+    return groups
+end
+
+
+local function loadGroupsWhenReady()
+    for _ = 1, 10 do
+        local groups = loadGroups()
+        if groups and #groups > 1 then return end
+        Wait(1000)
+    end
 end
 
 function vCore.hasGroup(group)
@@ -14,9 +24,16 @@ end
 AddEventHandler('onClientResourceStart', function(resource)
     if resource ~= GetCurrentResourceName() then return end
     loadGroups()
-    SendNUIMessage({ action = 'config', logo = Config.Framework.logo, name = Config.Framework.name })
     vCore.startModules()
     vCore.utils.log('info', ('vCore %s ready'):format(vCore.version))
+
+    CreateThread(loadGroupsWhenReady)
+end)
+
+RegisterNetEvent('vcore:setGroups', function(groups)
+    if type(groups) == 'table' then
+        vCore.groups = groups
+    end
 end)
 
 exports('hasGroup', function(group)

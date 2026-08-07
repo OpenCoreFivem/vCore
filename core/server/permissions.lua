@@ -7,7 +7,7 @@ local apiBase = 'https://discord.com/api/v10'
 local playerGroups = {}
 local playerRoles = {}
 local assignedAces = {}
-local memberCache = {}
+local roleCache = {}
 
 local function getDiscordId(source)
     local count = GetNumPlayerIdentifiers(source)
@@ -20,14 +20,14 @@ local function getDiscordId(source)
     return nil
 end
 
-local function fetchGuildMember(discordId)
-    local cached = memberCache[discordId]
+local function fetchGuildRoles(discordId)
+    local cached = roleCache[discordId]
     if cached and (os.time() - cached.time) < (discord.refreshInterval * 60) then
-        return cached.member
+        return cached.roles
     end
 
     if discord.token == '' or discord.guildId == '' then
-        return nil
+        return {}
     end
 
     local promise = promise.new()
@@ -35,18 +35,19 @@ local function fetchGuildMember(discordId)
 
     PerformHttpRequest(endpoint, function(status, body)
         if status ~= 200 or not body then
-            promise:resolve(nil)
+            promise:resolve({})
             return
         end
-        promise:resolve(json.decode(body))
+        local data = json.decode(body)
+        promise:resolve(data and data.roles or {})
     end, 'GET', '', {
         ['Authorization'] = 'Bot ' .. discord.token,
         ['Content-Type'] = 'application/json'
     })
 
-    local member = Citizen.Await(promise)
-    memberCache[discordId] = { member = member, time = os.time() }
-    return member
+    local roles = Citizen.Await(promise)
+    roleCache[discordId] = { roles = roles, time = os.time() }
+    return roles
 end
 
 local function resolveGroups(source)
@@ -55,16 +56,12 @@ local function resolveGroups(source)
     local roles = {}
 
     if discordId then
-        local member = fetchGuildMember(discordId)
-        if member then
-            roles = member.roles or {}
-            for i = 1, #roles do
-                local mapped = discord.roles[roles[i]]
-                if mapped then
-                    vCore.utils.mergeGroups(groups, mapped)
-                end
+        roles = fetchGuildRoles(discordId)
+        for i = 1, #roles do
+            local mapped = discord.roles[roles[i]]
+            if mapped then
+                vCore.utils.mergeGroups(groups, mapped)
             end
-            vCore.discord.setProfile(source, discordId, member)
         end
     end
 
@@ -98,6 +95,18 @@ function vCore.permissions.refresh(source)
     revokeAces(source)
     grantAces(source, groups)
     playerGroups[source] = groups
+
+    -- Push rather than make the client poll. Guarded because this also runs
+    -- during playerConnecting, when there is no client to receive it yet.
+    if GetPlayerName(source) then
+        TriggerClientEvent('vcore:setGroups', source, groups)
+    end
+
+    vCore.utils.log('debug', ('resolved groups for %s: %s'):format(
+        GetPlayerName(source) or source,
+        table.concat(groups, ', ')
+    ))
+
     return groups
 end
 
@@ -117,6 +126,28 @@ function vCore.permissions.hasDiscordRole(source, roleId)
     return vCore.utils.tableContains(vCore.permissions.getDiscordRoles(source), roleId)
 end
 
+-- Resolved during connection so groups and aces exist before any script can
+-- ask for them. playerJoining alone races the client's own group fetch.
+AddEventHandler('playerConnecting', function(_, _, deferrals)
+    local player = source
+
+    deferrals.defer()
+    Wait(0)
+    deferrals.update('Checking permissions...')
+
+    local ok, err = pcall(function()
+        vCore.permissions.refresh(player)
+    end)
+
+    if not ok then
+        vCore.utils.log('error', ('permission resolve failed for %s: %s'):format(player, err))
+    end
+
+    deferrals.done()
+end)
+
+-- Aces are bound to the session's server id, which changes between connecting
+-- and joining, so they must be granted again here.
 AddEventHandler('playerJoining', function()
     vCore.permissions.refresh(source)
 end)
@@ -125,7 +156,20 @@ AddEventHandler('playerDropped', function()
     revokeAces(source)
     playerGroups[source] = nil
     playerRoles[source] = nil
-    vCore.discord.clear(source)
+end)
+
+lib.addCommand('permsrefresh', {
+    help = 'Re-resolve your discord roles and groups'
+}, function(source)
+    -- Bust the cache, otherwise this returns the same stale roles for 15
+    -- minutes and cannot be used to test a role change.
+    local discordId = getDiscordId(source)
+    if discordId then
+        roleCache[discordId] = nil
+    end
+
+    local groups = vCore.permissions.refresh(source)
+    print(('[vCore] refreshed %s -> %s'):format(GetPlayerName(source), table.concat(groups, ', ')))
 end)
 
 exports('refreshPermissions', function(source)

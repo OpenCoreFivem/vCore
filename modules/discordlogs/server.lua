@@ -10,7 +10,7 @@ local function resolveWebhook(category)
 end
 
 local function send(category, data)
-    local webhook = resolveWebhook(category)
+    local webhook = (data.webhook and data.webhook ~= '') and data.webhook or resolveWebhook(category)
     if not webhook or webhook == '' then return end
 
     local payload = {
@@ -19,15 +19,19 @@ local function send(category, data)
         embeds = {
             {
                 title = data.title,
-                description = data.description,
-                color = settings.colors[data.type or 'info'],
+                description = (data.description and data.description ~= '') and data.description or nil,
+                color = data.color or settings.colors[data.type or 'info'],
                 fields = data.fields,
                 footer = { text = Config.Framework.name }
             }
         }
     }
 
-    PerformHttpRequest(webhook, function() end, 'POST', json.encode(payload), {
+    PerformHttpRequest(webhook, function(statusCode, responseText)
+        if statusCode ~= 200 and statusCode ~= 204 then
+            print(('[vcore:discordlogs] webhook post failed (%s): %s'):format(tostring(statusCode), tostring(responseText)))
+        end
+    end, 'POST', json.encode(payload), {
         ['Content-Type'] = 'application/json'
     })
 end

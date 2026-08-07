@@ -35,26 +35,6 @@ function vCore.utils.deepCopy(value)
     return copy
 end
 
-function vCore.utils.printBanner()
-    local art = [[
-
-^5    ██╗   ██╗ ██████╗ ██████╗ ██████╗ ███████╗
-^5    ██║   ██║██╔════╝██╔═══██╗██╔══██╗██╔════╝
-^5    ██║   ██║██║     ██║   ██║██████╔╝█████╗
-^5    ╚██╗ ██╔╝██║     ██║   ██║██╔══██╗██╔══╝
-^5     ╚████╔╝ ╚██████╗╚██████╔╝██║  ██║███████╗
-^5      ╚═══╝   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝^0
-]]
-    print(art)
-    print(('^7    %s ^5v%s^7  -  %s^0'):format(Config.Framework.name, vCore.version, Config.Framework.tagline))
-    print('^7    OpenCoreFivem  -  https://github.com/OpenCoreFivem/vCore^0')
-    print(('^7    %d modules registered^0\n'):format((function()
-        local count = 0
-        for _ in pairs(vCore.modules) do count = count + 1 end
-        return count
-    end)()))
-end
-
 exports('log', function(level, ...)
     vCore.utils.log(level, ...)
 end)
