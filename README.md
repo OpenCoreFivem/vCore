@@ -71,7 +71,7 @@ A standalone roleplay framework for FiveM servers running vMenu. No ESX, no QBCo
 
 ### World and vehicles
 - [ ] Greenzones and revive zones
-- [ ] Death screen
+- [x] Death screen (bleed-out, hold-to-respawn, EMS distress)
 - [ ] Weapon sling, draw animations, trunk weapons
 - [ ] Hands up
 - [ ] Vehicle push, repair, and commands
@@ -91,8 +91,8 @@ A standalone roleplay framework for FiveM servers running vMenu. No ESX, no QBCo
 - [x] Watermark
 - [x] Scoreboard
 - [x] HUD settings and move mode
+- [x] Death screen
 - [ ] Interaction menu
-- [ ] Death screen
 - [ ] Rich presence and auto messages
 
 ## Configuration

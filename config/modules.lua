@@ -38,7 +38,7 @@ Config.Modules = {
     robbery      = false,
     jewelry      = false,
 
-    deathscreen  = false,
+    deathscreen  = true,
     revivezones  = false,
     greenzone    = false,
 

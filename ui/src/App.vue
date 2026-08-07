@@ -9,6 +9,7 @@ import Notifications from './components/Notifications.vue'
 import Modal from './components/Modal.vue'
 import AlertDialog from './components/AlertDialog.vue'
 import Scoreboard from './components/Scoreboard.vue'
+import DeathScreen from './components/DeathScreen.vue'
 import { state, fetchNui } from './nui/bus.js'
 
 const showGallery = import.meta.env.DEV || (typeof location !== 'undefined' && location.search.includes('gallery'))
@@ -92,6 +93,11 @@ function closeScoreboard() {
             v-if="state.scoreboard.open"
             v-bind="state.scoreboard.data"
             @close="closeScoreboard"
+        />
+
+        <DeathScreen
+            v-if="state.death.open"
+            v-bind="state.death.data"
         />
 
         <Watermark />

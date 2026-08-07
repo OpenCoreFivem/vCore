@@ -14,7 +14,11 @@ export const state = reactive({
         input: { token: 0, open: false, heading: '', rows: [], options: {} },
         alert: { token: 0, open: false }
     },
-    scoreboard: { open: false, data: {} }
+    scoreboard: { open: false, data: {} },
+    death: {
+        open: false,
+        data: { respawning: false, canRespawn: false, remaining: 0, locations: [], distressKey: 'G', distressCooldown: 0, status: '' }
+    }
 })
 
 const handlers = {
@@ -64,6 +68,17 @@ const handlers = {
     },
     'scoreboard:close'() {
         state.scoreboard.open = false
+    },
+    'death:open'(data) {
+        Object.assign(state.death.data, { respawning: false, canRespawn: false, remaining: 0, locations: [], distressCooldown: 0 }, data.data || data)
+        state.death.open = true
+    },
+    'death:state'(data) {
+        Object.assign(state.death.data, data.data || data)
+    },
+    'death:close'() {
+        state.death.open = false
+        state.death.data.respawning = false
     }
 }
 

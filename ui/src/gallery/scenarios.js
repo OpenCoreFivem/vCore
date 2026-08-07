@@ -18,6 +18,7 @@ import Scoreboard from '../components/Scoreboard.vue'
 import Speedometer from '../components/Speedometer.vue'
 import Checkbox from '../components/Checkbox.vue'
 import Slider from '../components/Slider.vue'
+import DeathScreen from '../components/DeathScreen.vue'
 
 export const scenarios = [
     {
@@ -33,6 +34,18 @@ export const scenarios = [
         icon: 'user',
         component: Scoreboard,
         scenes: [{ name: 'Default', props: {} }]
+    },
+    {
+        id: 'deathscreen',
+        label: 'Death Screen',
+        icon: 'alert',
+        component: DeathScreen,
+        scenes: [
+            { name: 'Bleeding out', props: { remaining: 184, status: 'You have been critically wounded' } },
+            { name: 'EMS notified', props: { remaining: 42, distressCooldown: 55, status: 'Waiting for medical assistance' } },
+            { name: 'Pick location', props: { canRespawn: true, locations: ['Los Santos', 'Paleto Bay', 'Sandy Shores'], status: 'You can now be transported to a hospital' } },
+            { name: 'Respawning', props: { respawning: true } }
+        ]
     },
     {
         id: 'hudsettings',

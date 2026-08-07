@@ -89,6 +89,7 @@ vCore is a clean-room framework. Every system is an independent implementation. 
 - ac_scoreboard - acscripts - https://github.com/acscripts/ac_scoreboard
 - Bad-Scoreboard - JaredScar - https://github.com/JaredScar/Bad-Scoreboard
 - FiveM-RPDeath - TheStonedTurtle - https://github.com/TheStonedTurtle/FiveM-RPDeath
+- Sirius Deathscreen (death screen layout and emblem inspiration) - Sirius Scripts
 - simple_watermark - Flohhhhh - https://github.com/Flohhhhh/simple_watermark
 - cfx-richpresence - spacevx - https://github.com/spacevx/cfx-richpresence
 - MessageAnnouncer - RickyBhatti - https://github.com/RickyBhatti/MessageAnnouncer
