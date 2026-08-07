@@ -89,7 +89,8 @@ A standalone roleplay framework for FiveM servers running vMenu. No ESX, no QBCo
 - [x] Diamond, greenzone, location, player tag
 - [x] HUD view
 - [x] Watermark
-- [ ] Scoreboard
+- [x] Scoreboard
+- [x] HUD settings and move mode
 - [ ] Interaction menu
 - [ ] Death screen
 - [ ] Rich presence and auto messages

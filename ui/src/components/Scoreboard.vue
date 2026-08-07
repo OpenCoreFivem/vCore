@@ -62,7 +62,10 @@ const emit = defineEmits(['close'])
                 </div>
                 <div class="vc-sb__rows">
                     <div v-for="player in players" :key="player.id" class="vc-sb__row">
-                        <span class="vc-sb__avatar"><Icon name="user" :size="20" :stroke="1.6" /></span>
+                        <span class="vc-sb__avatar">
+                            <img v-if="player.avatar" :src="player.avatar" alt="" />
+                            <Icon v-else name="user" :size="20" :stroke="1.6" />
+                        </span>
                         <span class="vc-sb__id">{{ player.id }}</span>
                         <span class="vc-sb__name">! {{ player.name }}</span>
                         <span class="vc-sb__muted">{{ player.discord }}</span>
@@ -132,7 +135,8 @@ const emit = defineEmits(['close'])
 
 .vc-sb__rows { display: flex; flex-direction: column; gap: 6px; }
 .vc-sb__row { padding: 12px 16px; border-radius: var(--vc-radius-sm); border: var(--vc-stroke); background: var(--vc-surface); }
-.vc-sb__avatar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--vc-accent), var(--vc-blue)); color: #fff; }
+.vc-sb__avatar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--vc-accent), var(--vc-blue)); color: #fff; overflow: hidden; }
+.vc-sb__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vc-sb__id { font-size: 14px; font-weight: 700; color: var(--vc-text-dim); }
 .vc-sb__name { font-size: 15px; font-weight: 700; color: var(--vc-text); }
 .vc-sb__muted { font-size: 14px; font-weight: 500; color: var(--vc-text-dim); }

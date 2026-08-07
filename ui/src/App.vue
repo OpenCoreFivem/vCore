@@ -8,6 +8,7 @@ import Watermark from './components/Watermark.vue'
 import Notifications from './components/Notifications.vue'
 import Modal from './components/Modal.vue'
 import AlertDialog from './components/AlertDialog.vue'
+import Scoreboard from './components/Scoreboard.vue'
 import { state, fetchNui } from './nui/bus.js'
 
 const showGallery = import.meta.env.DEV || (typeof location !== 'undefined' && location.search.includes('gallery'))
@@ -47,6 +48,10 @@ function alertRespond(result) {
     state.lib.alert.open = false
     fetchNui('lib:alert:response', { result })
 }
+function closeScoreboard() {
+    state.scoreboard.open = false
+    fetchNui('scoreboard:close', {})
+}
 </script>
 
 <template>
@@ -81,6 +86,12 @@ function alertRespond(result) {
             :show-cancel="state.lib.alert.showCancel !== false"
             @confirm="alertRespond('confirm')"
             @cancel="alertRespond('cancel')"
+        />
+
+        <Scoreboard
+            v-if="state.scoreboard.open"
+            v-bind="state.scoreboard.data"
+            @close="closeScoreboard"
         />
 
         <Watermark />

@@ -13,7 +13,8 @@ export const state = reactive({
         notify: { token: 0 },
         input: { token: 0, open: false, heading: '', rows: [], options: {} },
         alert: { token: 0, open: false }
-    }
+    },
+    scoreboard: { open: false, data: {} }
 })
 
 const handlers = {
@@ -54,6 +55,15 @@ const handlers = {
     },
     'lib:alert'(data) {
         state.lib.alert = { ...data, token: state.lib.alert.token + 1, open: true }
+    },
+    'scoreboard:open'() {
+        state.scoreboard.open = true
+    },
+    'scoreboard:data'(data) {
+        state.scoreboard.data = data.data || {}
+    },
+    'scoreboard:close'() {
+        state.scoreboard.open = false
     }
 }
 

@@ -7,7 +7,7 @@ local apiBase = 'https://discord.com/api/v10'
 local playerGroups = {}
 local playerRoles = {}
 local assignedAces = {}
-local roleCache = {}
+local memberCache = {}
 
 local function getDiscordId(source)
     local count = GetNumPlayerIdentifiers(source)
@@ -20,14 +20,14 @@ local function getDiscordId(source)
     return nil
 end
 
-local function fetchGuildRoles(discordId)
-    local cached = roleCache[discordId]
+local function fetchGuildMember(discordId)
+    local cached = memberCache[discordId]
     if cached and (os.time() - cached.time) < (discord.refreshInterval * 60) then
-        return cached.roles
+        return cached.member
     end
 
     if discord.token == '' or discord.guildId == '' then
-        return {}
+        return nil
     end
 
     local promise = promise.new()
@@ -35,19 +35,18 @@ local function fetchGuildRoles(discordId)
 
     PerformHttpRequest(endpoint, function(status, body)
         if status ~= 200 or not body then
-            promise:resolve({})
+            promise:resolve(nil)
             return
         end
-        local data = json.decode(body)
-        promise:resolve(data and data.roles or {})
+        promise:resolve(json.decode(body))
     end, 'GET', '', {
         ['Authorization'] = 'Bot ' .. discord.token,
         ['Content-Type'] = 'application/json'
     })
 
-    local roles = Citizen.Await(promise)
-    roleCache[discordId] = { roles = roles, time = os.time() }
-    return roles
+    local member = Citizen.Await(promise)
+    memberCache[discordId] = { member = member, time = os.time() }
+    return member
 end
 
 local function resolveGroups(source)
@@ -56,12 +55,16 @@ local function resolveGroups(source)
     local roles = {}
 
     if discordId then
-        roles = fetchGuildRoles(discordId)
-        for i = 1, #roles do
-            local mapped = discord.roles[roles[i]]
-            if mapped then
-                vCore.utils.mergeGroups(groups, mapped)
+        local member = fetchGuildMember(discordId)
+        if member then
+            roles = member.roles or {}
+            for i = 1, #roles do
+                local mapped = discord.roles[roles[i]]
+                if mapped then
+                    vCore.utils.mergeGroups(groups, mapped)
+                end
             end
+            vCore.discord.setProfile(source, discordId, member)
         end
     end
 
@@ -122,6 +125,7 @@ AddEventHandler('playerDropped', function()
     revokeAces(source)
     playerGroups[source] = nil
     playerRoles[source] = nil
+    vCore.discord.clear(source)
 end)
 
 exports('refreshPermissions', function(source)

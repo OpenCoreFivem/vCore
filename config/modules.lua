@@ -14,7 +14,7 @@ Config.Modules = {
     dutyblips    = false,
 
     interaction  = false,
-    scoreboard   = false,
+    scoreboard   = true,
     teleport     = false,
     props        = false,
     blips        = false,
