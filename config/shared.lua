@@ -13,5 +13,11 @@ Config.Debug = false
 
 Config.Framework = {
     name = 'vCore',
-    tagline = 'Standalone RP framework for vMenu'
+    tagline = 'Standalone RP framework for vMenu',
+    logo = ''
+}
+
+Config.Version = {
+    check = true,
+    repo = 'OpenCoreFivem/vCore'
 }

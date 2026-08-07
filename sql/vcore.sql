@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS `vcore_tags` (
     PRIMARY KEY (`license`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS `vcore_hud_settings` (
+    `license` VARCHAR(64) NOT NULL,
+    `settings` LONGTEXT DEFAULT NULL,
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`license`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS `vcore_duty` (
     `license` VARCHAR(64) NOT NULL,
     `department` VARCHAR(32) DEFAULT NULL,

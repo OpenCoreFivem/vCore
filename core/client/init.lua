@@ -14,6 +14,7 @@ end
 AddEventHandler('onClientResourceStart', function(resource)
     if resource ~= GetCurrentResourceName() then return end
     loadGroups()
+    SendNUIMessage({ action = 'config', logo = Config.Framework.logo, name = Config.Framework.name })
     vCore.startModules()
     vCore.utils.log('info', ('vCore %s ready'):format(vCore.version))
 end)

@@ -1,6 +1,7 @@
 Config = Config or {}
 
 Config.Modules = {
+    lib          = true,
     trust        = true,
     discordlogs  = true,
 
@@ -17,6 +18,7 @@ Config.Modules = {
     teleport     = false,
     props        = false,
     blips        = false,
+    hud          = true,
     watermark    = false,
     richpresence = false,
     automessages = false,

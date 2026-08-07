@@ -34,11 +34,12 @@ server_scripts {
     'modules/**/server.lua'
 }
 
-ui_page 'ui/dist/index.html'
+ui_page 'ui/html/index.html'
 
 files {
-    'ui/dist/index.html',
-    'ui/dist/assets/*',
-    'ui/dist/audio/*',
-    'ui/dist/fonts/*'
+    'ui/html/index.html',
+    'ui/html/assets/*',
+    'ui/html/audio/*',
+    'ui/html/fonts/*',
+    'ui/html/img/*'
 }
