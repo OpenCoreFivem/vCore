@@ -31,15 +31,15 @@ server_scripts {
     '@oxmysql/lib/MySQL.lua',
     'config/server.lua',
     'core/server/*.lua',
+    'modules/**/sconfig.lua',
     'modules/**/server.lua'
 }
 
-ui_page 'ui/html/index.html'
+ui_page 'ui/dist/index.html'
 
 files {
-    'ui/html/index.html',
-    'ui/html/assets/*',
-    'ui/html/audio/*',
-    'ui/html/fonts/*',
-    'ui/html/img/*'
+    'ui/dist/index.html',
+    'ui/dist/assets/*',
+    'ui/dist/audio/*',
+    'ui/dist/fonts/*'
 }

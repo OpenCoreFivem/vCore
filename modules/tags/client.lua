@@ -2,13 +2,6 @@ local settings = Config.Tags
 local stateKey = settings.stateKey
 local showAll = true
 
-vCore.tags = vCore.tags or {}
-
-function vCore.tags.getActive()
-    local serverId = GetPlayerServerId(PlayerId())
-    return Player(serverId).state[stateKey]
-end
-
 local function drawLine(coords, offset, colorCode, label)
     SetDrawOrigin(coords.x, coords.y, coords.z + settings.height + offset, 0)
     SetTextScale(0.0, settings.scale)
